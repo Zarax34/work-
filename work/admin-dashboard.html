@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-rocket"></i>
+                <h3>لوحة التحكم</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="hero">
+                    <i class="fas fa-home"></i> الصفحة الرئيسية
+                </a>
+                <a href="#" class="nav-item" data-section="about">
+                    <i class="fas fa-info-circle"></i> من نحن
+                </a>
+                <a href="#" class="nav-item" data-section="services">
+                    <i class="fas fa-concierge-bell"></i> الخدمات
+                </a>
+                <a href="#" class="nav-item" data-section="projects">
+                    <i class="fas fa-project-diagram"></i> المشاريع
+                </a>
+                <a href="#" class="nav-item" data-section="team">
+                    <i class="fas fa-users"></i> الفريق
+                </a>
+                <a href="#" class="nav-item" data-section="contact">
+                    <i class="fas fa-phone"></i> معلومات الاتصال
+                </a>
+                <a href="#" class="nav-item" data-section="messages">
+                    <i class="fas fa-envelope"></i> الرسائل
+                    <span class="badge" id="messagesBadge">0</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-danger btn-block">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 id="sectionTitle">الصفحة الرئيسية</h1>
+                <div class="admin-user">
+                    <i class="fas fa-user-circle"></i>
+                    <span>المسؤول</span>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <!-- Hero Section -->
+                <div id="hero-section" class="content-section active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>تعديل الصفحة الرئيسية</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="heroForm">
+                                <div class="form-group">
+                                    <label>العنوان الرئيسي</label>
+                                    <input type="text" id="heroTitle" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>النص الفرعي</label>
+                                    <textarea id="heroSubtitle" class="form-control" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <div id="about-section" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>تعديل صفحة من نحن</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="aboutForm">
+                                <div class="form-group">
+                                    <label>عنوان القسم</label>
+                                    <input type="text" id="aboutTitle" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>الوصف</label>
+                                    <textarea id="aboutDescription" class="form-control" rows="6"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+
+                            <hr>
+
+                            <h3>القيم</h3>
+                            <button class="btn btn-success mb-3" id="addValueBtn">
+                                <i class="fas fa-plus"></i> إضافة قيمة
+                            </button>
+                            <div id="valuesList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Section -->
+                <div id="services-section" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>إدارة الخدمات</h2>
+                            <button class="btn btn-success" id="addServiceBtn">
+                                <i class="fas fa-plus"></i> إضافة خدمة
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="servicesList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div id="projects-section" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>إدارة المشاريع</h2>
+                            <button class="btn btn-success" id="addProjectBtn">
+                                <i class="fas fa-plus"></i> إضافة مشروع
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="projectsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div id="team-section" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>إدارة الفريق</h2>
+                            <button class="btn btn-success" id="addTeamBtn">
+                                <i class="fas fa-plus"></i> إضافة عضو
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="teamList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div id="contact-section" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>معلومات الاتصال</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label>العنوان</label>
+                                    <input type="text" id="contactAddress" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>رقم الهاتف</label>
+                                    <input type="text" id="contactPhone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" id="contactEmail" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>ساعات العمل</label>
+                                    <input type="text" id="contactHours" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messages-section" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>الرسائل الواردة</h2>
+                        </div>
+                        <div class="card-body">
+                            <div id="messagesList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">إضافة خدمة</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="serviceModalForm">
+                    <input type="hidden" id="serviceId">
+                    <div class="form-group">
+                        <label>اسم الخدمة</label>
+                        <input type="text" id="serviceName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="serviceDesc" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الأيقونة (Font Awesome)</label>
+                        <input type="text" id="serviceIcon" class="form-control" placeholder="fas fa-code" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                        <button type="button" class="btn btn-secondary close-modal">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="projectModalTitle">إضافة مشروع</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="projectModalForm">
+                    <input type="hidden" id="projectId">
+                    <div class="form-group">
+                        <label>اسم المشروع</label>
+                        <input type="text" id="projectName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="projectDesc" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الفئة</label>
+                        <select id="projectCategory" class="form-control" required>
+                            <option value="web">تطوير ويب</option>
+                            <option value="mobile">تطبيقات</option>
+                            <option value="design">تصميم</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة</label>
+                        <input type="url" id="projectImage" class="form-control" placeholder="https://..." required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                        <button type="button" class="btn btn-secondary close-modal">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="teamModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="teamModalTitle">إضافة عضو</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="teamModalForm">
+                    <input type="hidden" id="teamId">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="teamName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المنصب</label>
+                        <input type="text" id="teamPosition" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة</label>
+                        <input type="url" id="teamImage" class="form-control" placeholder="https://..." required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                        <button type="button" class="btn btn-secondary close-modal">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
